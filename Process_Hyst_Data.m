@@ -638,11 +638,20 @@ for ii = 1:1:nData
         % Get the output data
         Saturation_Method = SC_Output1(1);
         Saturation_Field = SC_Output1(2);
-        Xhf(ii) = SC_Output1(3);
         tmp_Ms = SC_Output1(4);
         AS_alpha(ii) = SC_Output1(5);
         AS_beta(ii) = SC_Output1(6);
         Bsat = SC_Output1(7);
+
+        % The HF slope from the measured data has already been removed before
+        % fitting. The slope corrected here, from the fitted loop, is the
+        % "residual" HF slope. The total Xhf is the sum of the two.
+        Xhf_Resid = SC_Output1(3);
+        if isnan(Xhf(ii))
+            Xhf(ii) = Xhf_Resid;
+        elseif ~isnan(Xhf_Resid)
+            Xhf(ii) = Xhf(ii) + Xhf_Resid;
+        end
         
         AS_pVals1(ii,:) = SC_Output2{1};
         AS_FVals1(ii,:) = SC_Output2{2};
@@ -657,8 +666,9 @@ for ii = 1:1:nData
         
         
         % Recalculate the corrected data loop
+        % Only correct the residual component
         if Saturation_Method ~= 1
-            Moment_Grid = Moment_Grid - Xhf.*Field_Grid;
+            Moment_Grid = Moment_Grid - Xhf_Resid.*Field_Grid;
         end
         
     end
