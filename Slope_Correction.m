@@ -593,7 +593,12 @@ switch Saturation_Method
         
         func = @(x) ((1-Sat_lim) + (AS_alpha .* x.^AS_beta)./tmp_Ms ).^2;
         options = optimset('MaxFun', 1e4, 'MaxIter', 1e4, 'TolX', 1e-6, 'TolFun', 1e-6, 'Display', 'off');
-        Bsat = fminsearchbnd(func, Max_Field, min(HF_Data_AC(:,1)), [], options);
+        Bsat = fminsearchbnd(func, Max_Field, min(HF_Data(:,1)), [], options);
+        
+        % The fitted curve never reaches 99% of Ms
+        if AS_alpha / tmp_Ms >= 0
+            Bsat = NaN;
+        end
         
         Moment_Grid = Moment_Grid - Xhf.*Field_Grid;
         
