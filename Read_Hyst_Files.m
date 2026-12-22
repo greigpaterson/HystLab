@@ -242,10 +242,10 @@ for ii = 1:1:nfiles
                             
                             Mass = textscan(tline, '%*s%f');
                             
-                            if isempty(Mass{1}) || str2double(Mass{1}) == 0
+                            if isempty(Mass{1}) || Mass{1} == 0
                                 Mass = NaN;
                             else
-                                Mass = 1e6 * str2double(Mass{1}); % Convert to mg
+                                Mass = 1e6 * Mass{1}; % Convert to mg
                             end
                             
                         elseif regexpi(tline, 'Hysteresis loop?') == 1
@@ -381,10 +381,10 @@ for ii = 1:1:nfiles
                         
                         Mass = textscan(tline, '%*s %*s %f');
                         
-                        if isempty(Mass{1}) || str2double(Mass{1}) == 0
+                        if isempty(Mass{1}) || Mass{1} == 0
                             Mass = NaN;
                         else
-                            Mass = str2double(Mass{1}); % Assumed to be in mg
+                            Mass = Mass{1}; % Assumed to be in mg
                         end
                         
                     elseif regexpi(tline, 'SAMPLE_MASS')
