@@ -93,7 +93,7 @@ end
 % The field gradient and sign of gradient acceleration
 dF = diff(Fields);
 ddF = diff(sign(dF));
-
+disp(sum(ddF~=0))
 switch sum(ddF~=0)
     
     case 0
@@ -131,8 +131,8 @@ switch sum(ddF~=0)
             % Assume first change at maximum field is the
             % one we want
             
-            idx = find(ddF~=0);
-            max_idx = 1 + idx(find(Fields(idx+1)==max(Fields), 1, 'first'));
+            idx = find(ddF~=0)
+            max_idx = 1 + idx(find(Fields(idx+1)==max(Fields), 1, 'first'))
             
             % Get the intial curve
             Initial_Mag_Data = [Fields(1: max_idx), Moments(1:max_idx)];
