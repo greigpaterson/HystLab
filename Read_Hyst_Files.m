@@ -500,7 +500,7 @@ for ii = 1:1:nfiles
                         % Do nothing in mT
                     case 1
                         % T to mT
-                        Fields = Fields./1e3;
+                        Fields = Fields.*1e3;
                     case 2
                         % Oe to mT
                         Fields = Fields./10;
@@ -596,7 +596,7 @@ for ii = 1:1:nfiles
                     case 'mT'
                         Fields = data_input{Field_idx};
                     case 'T'
-                        Fields = data_input{Field_idx}./1e3;
+                        Fields = data_input{Field_idx}.*1e3;
                     case 'Oe'
                         Fields = data_input{Field_idx}./10;
                     otherwise
