@@ -541,9 +541,9 @@ for ii = 1:1:nfiles
                     case 'mg'
                         Mass = SH1{1};
                     case 'g'
-                        Mass = SH1{1}/1e3;
+                        Mass = SH1{1}*1e3;
                     case 'kg'
-                        Mass = SH1{1}/1e6;
+                        Mass = SH1{1}*1e6;
                     otherwise
                         error('Read_Hyst_Files:VFTB_Mass', 'Unrecognized mass units: %s.', SH1{2}{1});
                 end
