@@ -9,8 +9,8 @@ function [MisFit, Model_Err_H, Drift_Results] = Paramagnetic_Drift_Model(Noise, 
 %           Noise - The measured noise curve [nx3]. Column 1 is the fields,
 %                   column 2 the noise curve, column 3 the smoothed noise.
 %
-%           Xhf - The estimate of teh high-field paramagentic
-%                 susceptibility.
+%           Xhf - The estimate of the high-field paramagentic
+%                 susceptibility. Units of Am^2/mT
 %
 %           Tr - The temperature ratio of specimne intial to ambient 
 %                temperature (T0/TA).
@@ -66,10 +66,11 @@ end
 
 % Double up the fields for both upper and lower branch sweeps
 Fields = [Noise(:,1); -Noise(:,1)];
-H = Fields./((4*pi)/1e4); % Convert to A/m
+%H = Fields./((4*pi)/1e4); % Convert to A/m
 
 % Get the paramgnetic moments
-Moments = H.*Xhf;
+% Xhf is in Am^2/mT here, so the fields stay in mT
+Moments = Fields.*Xhf;
 
 % Get the number of points for the loop to use as a "time" index
 % Assumes that the measurement steps are approximately equally spaced

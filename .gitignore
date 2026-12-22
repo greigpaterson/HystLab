@@ -3,3 +3,4 @@ Documents/TeX Manual/*
 Test_Code/*
 Test_Data/*
 *.m~
+/.DS_Store
