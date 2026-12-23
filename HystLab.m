@@ -2551,6 +2551,7 @@ spec_ind = handles.spec_ind;
 handles.All_Names(spec_ind) = [];
 handles.All_Data(spec_ind) = [];
 handles.All_Masses(spec_ind) = [];
+handles.All_Data_Order(spec_ind) = [];
 
 handles.All_Processed_Data(spec_ind) = [];
 handles.All_Uncorrected_Data(spec_ind) = [];
