@@ -751,7 +751,7 @@ for ii = 1:1:nData
         
         % Check we are not at a point the is below the half mark
         % This happens if the number of data near zero field is low
-        if abs(Mrh(Mid)/Mrs) < 0.5
+        if abs(Mrh(Mid)/Mrs(ii)) < 0.5
             if sign(Fitting_Results(Mid,1)) >0
                 Mid = Mid+1;
             else
@@ -903,7 +903,7 @@ for ii = 1:1:nData
         
         % Check we are not at a point the is below the half mark
         % This happens if the number of data near zero field is low
-        if abs(Mrh(Mid)/Mrs) < 0.5
+        if abs(Mrh(Mid)/Mrs(ii)) < 0.5
             if sign(Field_Grid(Mid,1)) >0
                 Mid = Mid+1;
             else
