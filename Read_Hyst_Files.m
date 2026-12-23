@@ -689,6 +689,9 @@ for ii = 1:1:nfiles
                 
                 % Close and reopen to reset the file read
                 fclose(FID);
+
+                % Remove the byte order mark that some versions put at the start
+                Line1 = Line1(find(Line1 < 128, 1):end);
                 
                 % Line1 changes from version to version - sigh!
                 LineSplit = regexp(Line1, ' ', 'split');
